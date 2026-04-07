@@ -1,5 +1,7 @@
 package nomina;
 
+import javax.swing.JOptionPane;
+
 public abstract class Empleado {
 
     protected String nombre;
@@ -60,15 +62,16 @@ public abstract class Empleado {
     }
 
     public void mostrarInformacion() {
-        System.out.println("=====================================");
-        System.out.println("Documento: " + this.documento);
-        System.out.println("Nombre: " + this.nombre);
-        System.out.println("Categoría: " + this.categoria);
-        System.out.println("Salario Base: $" + this.salarioBase);
-        System.out.println("Salario Bruto: $" + calcularSalarioBruto());
-        System.out.println("Descuentos: $" + calcularDescuentos());
-        System.out.println("Salario Neto: $" + calcularSalarioNeto());
-        System.out.println("=====================================");
+        String info = "=====================================\n" +
+                "Documento: " + this.documento + "\n" +
+                "Nombre: " + this.nombre + "\n" +
+                "Categoría: " + this.categoria + "\n" +
+                "Salario Base: $" + this.salarioBase + "\n" +
+                "Salario Bruto: $" + calcularSalarioBruto() + "\n" +
+                "Descuentos: $" + calcularDescuentos() + "\n" +
+                "Salario Neto: $" + calcularSalarioNeto() + "\n" +
+                "=====================================";
+        JOptionPane.showMessageDialog(null, info, "Información del Empleado", JOptionPane.INFORMATION_MESSAGE);
     }
 
     public String getNombre() {
